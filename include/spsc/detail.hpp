@@ -6,6 +6,10 @@
 
 namespace spsc::detail {
 
+// Fixed rather than std::hardware_destructive_interference_size, whose value can change
+// with compiler version and -mtune flags and would silently change the class layout.
+inline constexpr std::size_t kCacheLineSize = 64;
+
 // C++17 has no std::bit_ceil (C++20 <bit>), so roll our own with the same name/semantics.
 // Smear the highest set bit of n-1 into every lower bit, then add 1
 // -> smallest power of two >= n.
